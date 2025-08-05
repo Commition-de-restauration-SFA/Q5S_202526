@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Questionnaire 5ème Self</title>
+</head>
+<body>
+  <!-- Audio (exemple fonctionnel) -->
+  <audio id="Q5Smusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop preload="auto"></audio>
+
+  <!-- Bouton de démarrage -->
+  <button id="playButton" style="position: absolute; top: 20px; left: 20px; z-index: 999;">▶️ Musique</button>
+
+  <!-- Style -->
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+    .quizz-container {
+      width: 100vw;
+      height: 100vh;
+    }
+    .quizz-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+
+  <!-- Script -->
+  <script>
+    const audio = document.getElementById('Q5Smusic');
+    const button = document.getElementById('playButton');
+
+    button.addEventListener('click', () => {
+      audio.play().then(() => {
+        button.style.display = 'none'; // cacher le bouton une fois la musique lancée
+      }).catch(error => {
+        console.error('Erreur lors de la lecture audio :', error);
+        alert('Impossible de lire la musique. Vérifie que le fichier est accessible.');
+      });
+    });
+  </script>
+
+  <!-- Questionnaire -->
+  <div class="quizz-container">
+    <iframe src="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAO__pLJ93NUQkZOWjc4RTFYUEJCSVQxT1c4U1hVOVMzMy4u&embed=true" allowfullscreen></iframe>
+  </div>
+</body>
+</html>
